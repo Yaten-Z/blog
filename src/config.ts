@@ -14,7 +14,7 @@ export const BASE_CONFIG = {
 export type PaletteName = 'paper' | 'mono' | 'normal'
 
 export const THEME_CONFIG = {
-  palette: 'paper',
+  palette: 'normal',
 } as const satisfies { palette: PaletteName }
 
 // 文章页配置
