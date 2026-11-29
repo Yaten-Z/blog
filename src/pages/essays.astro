@@ -1,8 +1,10 @@
 ---
 import Layout from '../layouts/Layout.astro'
 import PageHeader from '../components/PageHeader.astro'
+import Cover from '../components/Cover.astro'
 import { getCollection } from 'astro:content'
 import { formatDateTime } from '../utils/date'
+import { renderInlineMarkdown } from '../utils/markdown'
 
 const entries = (await getCollection('essays'))
   .sort((a, b) => b.data.published.getTime() - a.data.published.getTime())
@@ -16,18 +18,41 @@ const title = '随笔'
 
   <ul class="essay-list">
     {entries.map(entry => (
-      <li class="essay-item">
+      <li class:list={['essay-item', { 'has-cover': entry.data.cover }]}>
         <time class="essay-published" datetime={entry.data.published.toISOString()}>
           {dateOf(entry.data.published)}
         </time>
-        <a
-          href={`/essays/${entry.data.id ?? entry.id}`}
-          class="essay-title hover-underline"
-        >
-          <span class="essay-type">{entry.data.type}</span>
-          <span class="essay-divider">|</span>
-          {entry.data.title}
-        </a>
+        {entry.data.cover && (
+          <a
+            href={`/essays/${entry.data.id ?? entry.id}`}
+            class="essay-cover"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <Cover
+              cover={entry.data.cover}
+              alt=""
+              widths={[240, 360]}
+              sizes="120px"
+            />
+          </a>
+        )}
+        <div class="essay-main">
+          <a
+            href={`/essays/${entry.data.id ?? entry.id}`}
+            class="essay-title hover-underline"
+          >
+            <span class="essay-type">{entry.data.type}</span>
+            <span class="essay-divider">|</span>
+            {entry.data.title}
+          </a>
+          {entry.data.description && (
+            <div
+              class="essay-description"
+              set:html={renderInlineMarkdown(entry.data.description)}
+            />
+          )}
+        </div>
       </li>
     ))}
   </ul>
@@ -42,9 +67,13 @@ const title = '随笔'
 
   .essay-item {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 1rem;
     padding: .75rem 0;
+  }
+
+  .essay-item.has-cover {
+    padding: .9rem 0;
   }
 
   .essay-item:first-child {
@@ -58,6 +87,29 @@ const title = '随笔'
     flex-shrink: 0;
     min-width: 10rem;
     font-variant-numeric: tabular-nums;
+  }
+
+  .essay-cover {
+    display: block;
+    flex-shrink: 0;
+    width: 120px;
+    overflow: hidden;
+    background-color: var(--bg-sunken);
+  }
+
+  .essay-cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+
+  .essay-main {
+    display: flex;
+    flex-direction: column;
+    gap: .3rem;
+    min-width: 0;
   }
 
   .essay-title {
@@ -78,11 +130,57 @@ const title = '随笔'
     color: var(--text-faint-color);
   }
 
+  .essay-description {
+    display: -webkit-box;
+    overflow: hidden;
+    color: var(--text-description-color);
+    font-size: var(--text-description-fontsize);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .essay-description :global(*) {
+    margin: 0;
+  }
+
+  .essay-description :global(a) {
+    color: var(--accent-color);
+  }
+
+  .essay-description :global(code) {
+    padding: .1em .3em;
+    background-color: var(--bg-sunken);
+    font-family: var(--code-font);
+    font-size: .92em;
+  }
+
   @media (max-width: 768px) {
     .essay-item {
       align-items: flex-start;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
+    }
+
+    .essay-published {
+      min-width: 0;
+    }
+
+    /* 移动端把缩略图放到标题左侧，避免整列被图片占满 */
+    .essay-item.has-cover {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr);
+      column-gap: .75rem;
+      row-gap: 4px;
+    }
+
+    .essay-item.has-cover .essay-published {
+      grid-column: 1 / -1;
+    }
+
+    .essay-cover {
+      width: 92px;
     }
   }
 </style>

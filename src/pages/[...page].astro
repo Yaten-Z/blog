@@ -1,0 +1,42 @@
+---
+import type { Page } from 'astro'
+import Layout from '../layouts/Layout.astro'
+import Intro from '../components/Intro.astro'
+import Recent from '../components/Recent.astro'
+import { getCollection } from 'astro:content'
+import { BASE_CONFIG } from '../config'
+import type { ArchiveItem } from '../utils/entries'
+
+export async function getStaticPaths({ paginate }: any) {
+  const posts = await getCollection('posts')
+  const essays = await getCollection('essays')
+
+  const items: ArchiveItem[] = [
+    ...posts.map(post => ({
+      href: `/post/${post.data.id ?? post.id}`,
+      title: post.data.title,
+      published: post.data.published,
+      description: post.data.description,
+      cover: post.data.cover,
+    })),
+    ...essays.map(essay => ({
+      href: `/essays/${essay.data.id ?? essay.id}`,
+      title: essay.data.title,
+      published: essay.data.published,
+      description: essay.data.description,
+      cover: essay.data.cover,
+      label: essay.data.type,
+    })),
+  ].sort((a, b) => b.published.getTime() - a.published.getTime())
+
+  return paginate(items, { pageSize: 10 })
+}
+
+const { page } = Astro.props as { page: Page<ArchiveItem> }
+const title = page.currentPage === 1 ? BASE_CONFIG.title : `第 ${page.currentPage} 页`
+---
+
+<Layout title={title}>
+  {page.currentPage === 1 && <Intro />}
+  <Recent items={page.data} page={page} />
+</Layout>

@@ -1,6 +1,7 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { BASE_CONFIG } from '../config.ts';
+import { markdownToText } from '../utils/markdown.ts';
 
 const excerptOf = (body: string | undefined, length = 120) => {
   if (!body) return undefined;
@@ -28,13 +29,14 @@ export async function GET(context) {
       .map(post => ({
         title: post.data.title,
         pubDate: post.data.published,
-        description: post.data.description,
+        // RSS 不支持 HTML 描述，统一转成纯文本
+        description: markdownToText(post.data.description),
         link: `/post/${post.data.id ?? post.id}/`,
       })),
     ...essays.map(essay => ({
       title: essay.data.title,
       pubDate: essay.data.published,
-      description: essay.data.description ?? excerptOf(essay.body),
+      description: markdownToText(essay.data.description) ?? excerptOf(essay.body),
       link: `/essays/${essay.data.id ?? essay.id}/`,
     })),
   ].sort((a, b) => b.pubDate.getTime() - a.pubDate.getTime());

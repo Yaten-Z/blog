@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import type { ImageFunction } from 'astro/content/config';
 
 /**
  * 时间字段统一按北京时间（UTC+8）解析。
@@ -34,29 +35,47 @@ const dateField = z
     return date;
   });
 
+/**
+ * 可选头图：
+ *   cover: ./covers/x.jpg      → 相对 Markdown 文件，构建时自动优化尺寸
+ *   cover: /images/x.jpg      → public 目录下的站内路径，原样使用
+ *   cover: https://.../x.jpg  → 远程图片，原样使用
+ * 以 ./ 或 ../ 开头交给 Astro 的 image() 处理；其余必须是站内绝对路径或完整网址。
+ */
+const coverField = (image: ImageFunction) =>
+  z.union([
+    z.string().refine((value) => /^(\/|https?:\/\/|data:)/i.test(value), {
+      message: '头图路径需以 ./（本地图片）、/（public 目录）或 http(s):// 开头',
+    }),
+    image(),
+  ])
+
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    published: dateField,
-    category: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    id: z.string().optional(),
-    slug: z.string().optional(),
-    cover: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      published: dateField,
+      category: z.string().optional(),
+      tags: z.array(z.string()).optional(),
+      id: z.string().optional(),
+      slug: z.string().optional(),
+      cover: coverField(image).optional(),
+    }),
 });
 
 const essays = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/essays' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    type: z.string(),
-    published: dateField,
-    id: z.string().optional(),
-  }),
+  schema: ({ image }) =>
+    z.object({
+      title: z.string(),
+      description: z.string().optional(),
+      type: z.string(),
+      published: dateField,
+      id: z.string().optional(),
+      cover: coverField(image).optional(),
+    }),
 });
 
 const feed = defineCollection({

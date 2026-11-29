@@ -2,8 +2,10 @@
 import Layout from '../../layouts/Layout.astro'
 import Comment from '../../components/Comment.astro'
 import Sponsor from '../../components/Sponsor.astro'
+import Cover from '../../components/Cover.astro'
 import { getCollection, render } from 'astro:content'
 import { formatDateTime } from '../../utils/date'
+import { renderMarkdown } from '../../utils/markdown'
 import '../../styles/markdown.css'
 
 export async function getStaticPaths() {
@@ -26,6 +28,9 @@ const older = index >= 0 && index < entries.length - 1 ? entries[index + 1] : un
 
 const dateOf = formatDateTime
 const title = entry.data.title
+const descriptionHtml = entry.data.description
+  ? renderMarkdown(entry.data.description)
+  : ''
 // 沿用迁移前文章的 giscus 讨论串
 const commentTerm = `/blog/${entry.data.id ?? entry.id}`
 
@@ -41,7 +46,14 @@ const hrefOf = (item: typeof entry) => `/essays/${item.data.id ?? item.id}`
         <time datetime={entry.data.published.toISOString()}>{dateOf(entry.data.published)}</time>
       </div>
       <h1 class="essay-title">{entry.data.title}</h1>
+      {descriptionHtml && <div class="essay-description" set:html={descriptionHtml} />}
     </header>
+
+    {entry.data.cover && (
+      <figure class="essay-cover">
+        <Cover cover={entry.data.cover} alt={entry.data.title} loading="eager" />
+      </figure>
+    )}
 
     <div class="essay-body markdown-body">
       <Content />
@@ -114,6 +126,39 @@ const hrefOf = (item: typeof entry) => `/essays/${item.data.id ?? item.id}`
     font-size: var(--text-logo-fontsize);
     font-weight: var(--text-weight);
     line-height: 1.4;
+  }
+
+  .essay-description {
+    color: var(--text-description-color);
+    font-size: var(--text-description-fontsize);
+    line-height: 1.7;
+  }
+
+  .essay-description :global(p) {
+    margin: 0;
+  }
+
+  .essay-description :global(a) {
+    color: var(--accent-color);
+  }
+
+  .essay-description :global(code) {
+    padding: 0.1em 0.3em;
+    background-color: var(--bg-sunken);
+    font-family: var(--code-font);
+    font-size: 0.92em;
+  }
+
+  .essay-cover {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--bg-sunken);
+  }
+
+  .essay-cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .essay-body {

@@ -3,9 +3,11 @@ import Layout from "../../layouts/Layout.astro";
 import Comment from "../../components/Comment.astro";
 import PostTOC from "../../components/PostTOC.astro";
 import Sponsor from "../../components/Sponsor.astro";
+import Cover from "../../components/Cover.astro";
 import { getCollection, render } from "astro:content";
 import { POST_CONFIG } from "../../config";
 import { formatDateTime } from "../../utils/date";
+import { renderMarkdown } from "../../utils/markdown";
 import "../../styles/markdown.css";
 
 export async function getStaticPaths() {
@@ -19,6 +21,9 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const title = post.data.title;
+const descriptionHtml = post.data.description
+  ? renderMarkdown(post.data.description)
+  : "";
 // 沿用旧站 /blog/:slug 的 giscus 讨论串
 const commentTerm = `/blog/${post.data.id ?? post.id}`;
 ---
@@ -30,7 +35,20 @@ const commentTerm = `/blog/${post.data.id ?? post.id}`;
       <time class="post-published" datetime={post.data.published.toISOString()}
         >{formatDateTime(post.data.published)}</time
       >
+      {
+        descriptionHtml && (
+          <div class="post-description" set:html={descriptionHtml} />
+        )
+      }
     </header>
+
+    {
+      post.data.cover && (
+        <figure class="post-cover">
+          <Cover cover={post.data.cover} alt={post.data.title} loading="eager" />
+        </figure>
+      )
+    }
 
     <div class="post-body">
       <div class="post-content markdown-body">
@@ -78,6 +96,39 @@ const commentTerm = `/blog/${post.data.id ?? post.id}`;
   .post-published {
     font-size: var(--text-description-fontsize);
     color: var(--text-description-color);
+  }
+
+  .post-description {
+    color: var(--text-description-color);
+    font-size: var(--text-description-fontsize);
+    line-height: 1.7;
+  }
+
+  .post-description :global(p) {
+    margin: 0;
+  }
+
+  .post-description :global(a) {
+    color: var(--accent-color);
+  }
+
+  .post-description :global(code) {
+    padding: 0.1em 0.3em;
+    background-color: var(--bg-sunken);
+    font-family: var(--code-font);
+    font-size: 0.92em;
+  }
+
+  .post-cover {
+    margin: 0;
+    overflow: hidden;
+    background-color: var(--bg-sunken);
+  }
+
+  .post-cover :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .post-body {
