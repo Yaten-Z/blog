@@ -19,7 +19,7 @@ Astro Theme Mello 是基于上一代博客主题设计思路，重新设计的�
 
 **聚合页面**：归档、分类、友链和关于，全部静态生成；自动生成 RSS 与 Sitemap。导航对应 `归档 / 分类 / 朋友 / 关于` 四项。
 
-**评论系统**：可选接入 Waline，默认关闭；内置评论列表、输入框和暗色模式的深度样式适配。
+**评论系统**：可选接入 giscus（默认）或 Waline；giscus 为 paper / normal 两套配色分别提供亮暗主题，iframe 内沿用站点字体、细线与暗色适配。
 
 **轻量实现**：基于 Astro 6 与原生 CSS/TypeScript，不依赖 React、Vue 等 UI 框架，没有 Tailwind 或客户端路由；默认只加载主题切换和图片缩放两个小脚本。
 
@@ -108,7 +108,11 @@ pnpm preview
 ├── public/                  # 静态资源
 │   ├── avatar.svg           # 占位头像
 │   ├── favicon.svg          # 站点图标
-│   └── demo-image.svg       # 示例图片
+│   ├── demo-image.svg       # 示例图片
+│   ├── giscus-light.css     # giscus 浅色主题（paper）
+│   ├── giscus-dark.css      # giscus 深色主题（paper）
+│   ├── giscus-normal-light.css # giscus 浅色主题（normal）
+│   └── giscus-normal-dark.css  # giscus 深色主题（normal）
 ├── src/
 │   ├── components/          # 组件
 │   │   ├── Header.astro     # 顶部导航栏

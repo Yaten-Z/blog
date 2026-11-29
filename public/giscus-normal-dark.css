@@ -1,0 +1,235 @@
+/* Giscus 主题（深色）——对应 Mello normal 深色配色：近黑纸面、白色强调、极简细线 */
+main {
+  --gsc-font: "Noto Serif SC", "Songti SC", "Source Han Serif SC", "STSong", SimSun, Georgia, serif;
+  --gsc-code-font: Consolas, "Courier New", monospace;
+
+  /* 代码语法色：全部收敛到灰阶 */
+  --color-prettylights-syntax-comment: #999999;
+  --color-prettylights-syntax-constant: #d4d4d4;
+  --color-prettylights-syntax-entity: #f5f5f5;
+  --color-prettylights-syntax-storage-modifier-import: #f5f5f5;
+  --color-prettylights-syntax-entity-tag: #e5e5e5;
+  --color-prettylights-syntax-keyword: #f5f5f5;
+  --color-prettylights-syntax-string: #cccccc;
+  --color-prettylights-syntax-variable: #d4d4d4;
+  --color-prettylights-syntax-brackethighlighter-unmatched: #fafafa;
+  --color-prettylights-syntax-invalid-illegal-text: #111111;
+  --color-prettylights-syntax-invalid-illegal-bg: #cccccc;
+  --color-prettylights-syntax-carriage-return-text: #111111;
+  --color-prettylights-syntax-carriage-return-bg: #cccccc;
+  --color-prettylights-syntax-string-regexp: #cccccc;
+  --color-prettylights-syntax-markup-list: #cccccc;
+  --color-prettylights-syntax-markup-heading: #fafafa;
+  --color-prettylights-syntax-markup-italic: #cccccc;
+  --color-prettylights-syntax-markup-bold: #f5f5f5;
+  --color-prettylights-syntax-markup-deleted-text: #cccccc;
+  --color-prettylights-syntax-markup-deleted-bg: #2a2a2a;
+  --color-prettylights-syntax-markup-inserted-text: #f5f5f5;
+  --color-prettylights-syntax-markup-inserted-bg: #222222;
+  --color-prettylights-syntax-markup-changed-text: #dddddd;
+  --color-prettylights-syntax-markup-changed-bg: #242424;
+  --color-prettylights-syntax-markup-ignored-text: #666666;
+  --color-prettylights-syntax-markup-ignored-bg: #1a1a1a;
+  --color-prettylights-syntax-meta-diff-range: #999999;
+  --color-prettylights-syntax-brackethighlighter-angle: #666666;
+  --color-prettylights-syntax-sublimelinter-gutter-mark: #444444;
+  --color-prettylights-syntax-constant-other-reference-link: #cccccc;
+
+  /* 按钮 */
+  --color-btn-text: #e5e5e5;
+  --color-btn-bg: #1a1a1a;
+  --color-btn-border: rgba(250, 250, 250, 0.2);
+  --color-btn-shadow: 0 0 #0000;
+  --color-btn-inset-shadow: 0 0 #0000;
+  --color-btn-hover-bg: #242424;
+  --color-btn-hover-border: #999999;
+  --color-btn-active-bg: #2a2a2a;
+  --color-btn-active-border: #cccccc;
+  --color-btn-selected-bg: #242424;
+  --color-btn-primary-text: #111111;
+  --color-btn-primary-bg: #f5f5f5;
+  --color-btn-primary-border: #f5f5f5;
+  --color-btn-primary-shadow: 0 0 #0000;
+  --color-btn-primary-inset-shadow: 0 0 #0000;
+  --color-btn-primary-hover-bg: #cccccc;
+  --color-btn-primary-hover-border: #cccccc;
+  --color-btn-primary-selected-bg: #ffffff;
+  --color-btn-primary-selected-shadow: 0 0 #0000;
+  --color-btn-primary-disabled-text: #666666;
+  --color-btn-primary-disabled-bg: #1a1a1a;
+  --color-btn-primary-disabled-border: rgba(250, 250, 250, 0.08);
+
+  /* 控件与卡片 */
+  --color-action-list-item-default-hover-bg: #222222;
+  --color-segmented-control-bg: #151515;
+  --color-segmented-control-button-bg: #1a1a1a;
+  --color-segmented-control-button-selected-border: #f5f5f5;
+
+  --color-fg-default: #e5e5e5;
+  --color-fg-muted: #999999;
+  --color-fg-subtle: #666666;
+  --color-fg-on-emphasis: #111111;
+  --color-canvas-default: #1a1a1a;
+  --color-canvas-overlay: #222222;
+  --color-canvas-inset: #0f0f0f;
+  --color-canvas-subtle: #151515;
+  --color-border-default: rgba(250, 250, 250, 0.16);
+  --color-border-muted: rgba(250, 250, 250, 0.08);
+  --color-neutral-muted: rgba(250, 250, 250, 0.06);
+  --color-neutral-subtle: #222222;
+  --color-neutral-emphasis: #666666;
+
+  --color-accent-fg: #f5f5f5;
+  --color-accent-emphasis: #f5f5f5;
+  --color-accent-muted: #4d4d4d;
+  --color-accent-subtle: #222222;
+  --color-success-fg: #e5e5e5;
+  --color-attention-fg: #cccccc;
+  --color-attention-muted: #333333;
+  --color-attention-subtle: #1f1f1f;
+  --color-danger-fg: #bbbbbb;
+  --color-danger-muted: #333333;
+  --color-danger-subtle: #1f1f1f;
+
+  --color-primer-shadow-inset: 0 0 #0000;
+  --color-scale-gray-1: #151515;
+  --color-scale-blue-1: #222222;
+
+  --color-social-reaction-bg-hover: #222222;
+  --color-social-reaction-bg-reacted-hover: #2a2a2a;
+}
+
+main {
+  background-color: transparent;
+  color: var(--color-fg-default);
+  font-family: var(--gsc-font);
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+main ::selection {
+  background-color: #333333;
+  color: #fafafa;
+}
+
+main :focus-visible {
+  outline: 2px solid var(--color-accent-emphasis);
+  outline-offset: 2px;
+}
+
+main .btn,
+main button,
+main input,
+main textarea,
+main select,
+main .form-control {
+  font-family: var(--gsc-font);
+}
+
+/* 评论区标题与分隔线 */
+main .gsc-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px dashed var(--color-border-default);
+}
+
+main .gsc-comments-count {
+  color: var(--color-fg-default);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+main .gsc-comments-count + span,
+main .gsc-comment-replies-count,
+main .gsc-comment-box-markdown-hint {
+  color: var(--color-fg-subtle);
+}
+
+/* 去掉 GitHub 的圆角，贴近单色极简的排版 */
+main .gsc-comment-box,
+main .gsc-comment-box-tabs,
+main .gsc-comment-box-tabs button,
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras,
+main .gsc-comment > .color-bg-primary,
+main .btn,
+main .gsc-social-reaction-summary-item,
+main .gsc-upvote-button {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+main .gsc-comment-box {
+  background-color: var(--color-canvas-default);
+  border-color: var(--color-border-default);
+}
+
+main .gsc-comment-box-tabs {
+  background-color: var(--color-canvas-subtle);
+}
+
+main .gsc-comment-box-textarea,
+main .gsc-comment-box-textarea-extras {
+  background-color: var(--color-canvas-default);
+  border-color: var(--color-border-default);
+}
+
+main .gsc-comment > .color-bg-primary {
+  background-color: var(--color-canvas-default) !important;
+  border-color: var(--color-border-default) !important;
+}
+
+/* Markdown 正文沿用博客的衬线字体和链接样式 */
+main .markdown-body {
+  color: var(--color-fg-default);
+  font-family: var(--gsc-font);
+  font-size: 15px;
+  line-height: 1.85;
+}
+
+main .markdown-body p {
+  margin: 0.85em 0;
+  letter-spacing: 0.02em;
+}
+
+main .markdown-body a {
+  color: var(--color-accent-fg);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+
+main .markdown-body blockquote {
+  padding: 0.7em 1em;
+  border-left: 3px solid var(--color-accent-emphasis);
+  border-radius: 0;
+  background-color: var(--color-canvas-subtle);
+  color: var(--color-fg-muted);
+}
+
+main .markdown-body code,
+main .markdown-body pre,
+main .markdown-body kbd,
+main .markdown-body samp {
+  font-family: var(--gsc-code-font);
+}
+
+main .markdown-body pre {
+  border-radius: 0;
+}
+
+main .gsc-reactions-count {
+  color: var(--color-fg-default);
+  font-size: 15px;
+}
+
+main .gsc-comment-box-textarea::placeholder {
+  color: var(--color-fg-subtle);
+}
+
+main .pagination-loader-container,
+main .gsc-loading-image {
+  background-image: none;
+}
+
+.gsc-homepage-bg {
+  background-color: transparent;
+}

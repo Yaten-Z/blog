@@ -81,13 +81,15 @@ const serverURL = COMMENT_CONFIG.waline.serverURL;
     <div class="giscus" data-term={term}></div>
 
     <script>
-      import { COMMENT_CONFIG } from '../config';
+      import { COMMENT_CONFIG, THEME_CONFIG } from '../config';
 
       function initGiscus() {
         const container = document.querySelector<HTMLElement>('.giscus');
         if (!container) return;
 
         const config = COMMENT_CONFIG.giscus;
+        // normal 配色有单独的一套 giscus 主题，其余配色沿用 paper 主题
+        const themeBase = THEME_CONFIG.palette === 'normal' ? 'giscus-normal' : 'giscus';
 
         const themeUrl = (file: string) => {
           const url = new URL(`/${file}`, window.location.origin);
@@ -96,8 +98,8 @@ const serverURL = COMMENT_CONFIG.waline.serverURL;
         };
         const currentTheme = () =>
           document.documentElement.dataset.theme === 'dark'
-            ? themeUrl('giscus-dark.css')
-            : themeUrl('giscus-light.css');
+            ? themeUrl(`${themeBase}-dark.css`)
+            : themeUrl(`${themeBase}-light.css`);
 
         const attributes: Record<string, string> = {
           'data-repo': config.repo,
