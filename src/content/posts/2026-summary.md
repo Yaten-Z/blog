@@ -1,6 +1,6 @@
 ---
 title: "地球 Online V2.0.2.6 版本总结"
-published: 2026-12-20 08:00
+published: 2026-12-26 22:00
 description: 写在时间的存档点
 cover: https://s1.imagehub.cc/images/2026/12/26/e8ab62e005245e438effe043bf5cb4c6.png
 category: 生活
