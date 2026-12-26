@@ -75,6 +75,17 @@ cover: https://example.com/example.jpg
 - 随笔列表用 120px 的缩略图；文章详情与随笔详情在标题下方显示原比例大图；
 - `description` 支持 Markdown：详情页渲染完整 Markdown，主页与随笔列表只渲染行内语法并保留两行截断，RSS 输出纯文本。
 
+### 📝 段落空格模式
+
+`posts` 与 `essays` 都支持可选的 `indent` 字段，默认关闭。设置为 `true` 时，正文的每个段落首行缩进两格：
+
+```yaml
+---
+title: 示例文章
+indent: true
+---
+```
+
 ### 🛠️ 安装
 
 ```bash

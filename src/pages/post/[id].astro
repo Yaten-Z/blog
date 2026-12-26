@@ -51,7 +51,7 @@ const commentTerm = `/blog/${post.data.id ?? post.id}`;
     }
 
     <div class="post-body">
-      <div class="post-content markdown-body">
+      <div class:list={["post-content markdown-body", { "markdown-indent": post.data.indent }]}>
         <Content />
       </div>
 

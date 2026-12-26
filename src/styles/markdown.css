@@ -64,6 +64,11 @@
   letter-spacing: .04em;
 }
 
+/* 段落空格模式：正文每段首行缩进两格 */
+.markdown-body.markdown-indent > p {
+  text-indent: 2em;
+}
+
 .markdown-body strong {
   color: var(--text-title-color);
   font-weight: var(--text-weight);

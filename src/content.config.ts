@@ -62,6 +62,7 @@ const posts = defineCollection({
       id: z.string().optional(),
       slug: z.string().optional(),
       cover: coverField(image).optional(),
+      indent: z.boolean().optional(),
     }),
 });
 
@@ -75,6 +76,7 @@ const essays = defineCollection({
       published: dateField,
       id: z.string().optional(),
       cover: coverField(image).optional(),
+      indent: z.boolean().optional(),
     }),
 });
 
